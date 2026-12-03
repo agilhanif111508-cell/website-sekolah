@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Storing - SMK Gerida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+<style>
+    /* Sembunyikan tombol aksi secara default pada setiap baris */
+    #tbodyJadwalStoring tr .aksi-menu {
+        display: none !important;
+    }
+    /* Munculkan tombol aksi hanya saat baris diklik (memiliki class .aktif) */
+    #tbodyJadwalStoring tr.aktif .aksi-menu {
+        display: inline-flex !important;
+        gap: 6px;
+    }
+    #tbodyJadwalStoring tr {
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top py-3">
+  <div class="container d-flex flex-column align-items-start">
+    
+    <!-- Logo & Nama Sekolah -->
+    <a class="navbar-brand d-flex align-items-center fw-bold mb-3" href="index.html">
+      <img src="1000087065-removebg-preview.png" alt="Logo SMK PGRI 2 Geneng" width="45" height="45" class="me-2 d-inline-block align-text-top">
+      <span class="fs-4">SMK PGRI 2 GENENG</span>
+    </a>
+    
+    <button class="navbar-toggler mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Navigasi Lengkap dengan "Tambah Produk" -->
+    <div class="collapse navbar-collapse w-100" id="navbarNav">
+      <div class="p-2 bg-dark bg-opacity-25 rounded-3 w-100">
+        <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 align-items-center">
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="index.html">
+              Beranda
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="Program-keahlian.html">
+              Program Keahlian
+            </a>
+          </li>
+        
+          <!-- Kotak Menu Tambahan: Tambah Produk -->
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="Produk.html">
+               Produk
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="jadwal-storing.html">
+              Jadwal Storing
+            </a>
+          </li>
+
+          <li class="nav-item ms-auto">
+            <a class="btn btn-warning text-dark fw-bold px-4 py-2 shadow-sm rounded" href="login.html">
+              Login Admin
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container my-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <h2 class="text-primary fw-bold mb-0">Jadwal Storing Sekolah</h2>
+        <button type="button" id="btnTambahJadwal" class="btn btn-success fw-bold shadow-sm" onclick="bukaModalTambahJadwal()">
+        <i class="bi bi-plus-circle me-1"></i> Tambah Jadwal Storing
+        </button>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-primary text-center">
+                        <tr>
+                            <th>No</th>
+                            <th>Hari</th>
+                            <th>Tanggal</th>
+                            <th>Kegiatan / Agenda</th>
+                            <th>Petugas</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyJadwalStoring"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Form Tambah / Edit Jadwal -->
+<div class="modal fade" id="modalFormJadwal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title fw-bold" id="judulModalJadwal">Tambah Jadwal Storing</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="formJadwalStoring">
+                <div class="modal-body p-4">
+                    <input type="hidden" id="editIndexJadwal" value="-1">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Hari</label>
+                        <input type="text" id="inputHari" class="form-control" placeholder="Contoh: Senin" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tanggal</label>
+                        <input type="text" id="inputTanggal" class="form-control" placeholder="Contoh: 12 Oktober 2026" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Kegiatan / Agenda</label>
+                        <input type="text" id="inputKegiatan" class="form-control" placeholder="Contoh: Storing Laporan Keuangan" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Petugas</label>
+                        <input type="text" id="inputPetugas" class="form-control" placeholder="Contoh: Ahmad Ridwan" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Keterangan</label>
+                        <input type="text" id="inputKeterangan" class="form-control" placeholder="Contoh: Tepat Waktu" required>
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-bold">Warna Label Keterangan</label>
+                        <select id="inputWarnaBadge" class="form-select">
+                            <option value="bg-success">Hijau (Tepat Waktu / Selesai)</option>
+                            <option value="bg-info text-dark">Biru Muda (Ruang Lab Komputer)</option>
+                            <option value="bg-warning text-dark">Kuning (Bengkel Teknik Gerida)</option>
+                            <option value="bg-danger">Merah (Penting / Mendesak)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary fw-bold">Simpan Jadwal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer class="text-white text-center py-4 mt-5">
+    <p class="mb-0">&copy; 2026 SMK Gerida. All Rights Reserved.</p><span id="jam-digital"></span></p>
+</footer>
+
+<!-- Script untuk memuat teks dari CMS Admin secara otomatis -->
+<script>
+    const PASSWORD_KELOLA_JADWAL = 'admin123';
+
+    const DATA_JADWAL_DEFAULT = [
+        {
+            hari: 'Senin',
+            tanggal: '12 Oktober 2026',
+            kegiatan: 'Storing Laporan Keuangan',
+            petugas: 'Ahmad Ridwan',
+            keterangan: 'Tepat Waktu',
+            badge: 'bg-success'
+        },
+        {
+            hari: 'Rabu',
+            tanggal: '14 Oktober 2026',
+            kegiatan: 'Storing Data Inventaris Lab',
+            petugas: 'Siti Aminah',
+            keterangan: 'Ruang Lab Komputer',
+            badge: 'bg-info text-dark'
+        },
+        {
+            hari: 'Jumat',
+            tanggal: '16 Oktober 2026',
+            kegiatan: 'Storing Berkala Peralatan Teknik',
+            petugas: 'Budi Santoso',
+            keterangan: 'Bengkel Teknik Gerida',
+            badge: 'bg-warning text-dark'
+        }
+    ];
+
+    function isUserLogin() {
+        return localStorage.getItem('statusLogin') === 'aktif' || localStorage.getItem('isAdminLoggedIn') === 'true';
+    }
+
+    function mintaPasswordJadwal(aksiTeks) {
+        if (!isUserLogin()) {
+            alert('Hanya admin yang sudah login yang dapat ' + aksiTeks + ' jadwal.');
+            return false;
+        }
+        let pass = prompt('Masukkan password admin untuk ' + aksiTeks + ' jadwal:');
+        if (pass === null) return false;
+        if (pass !== PASSWORD_KELOLA_JADWAL) {
+            alert('Password salah!');
+            return false;
+        }
+        return true;
+    }
+
+    function ambilDataJadwal() {
+        let tersimpan = localStorage.getItem('listJadwalStoring');
+        if (!tersimpan) {
+            localStorage.setItem('listJadwalStoring', JSON.stringify(DATA_JADWAL_DEFAULT));
+            return [...DATA_JADWAL_DEFAULT];
+        }
+        return JSON.parse(tersimpan);
+    }
+
+function renderTabelJadwal() {
+    let dataJadwal = ambilDataJadwal();
+    let tbody = document.getElementById('tbodyJadwalStoring');
+    let adminAktif = isUserLogin();
+
+    // Mengatur tombol Tambah Jadwal Storing agar hanya muncul jika admin login
+    let btnTambah = document.getElementById('btnTambahJadwal');
+    if (btnTambah) {
+        btnTambah.style.display = adminAktif ? 'inline-block' : 'none';
+    }
+
+    tbody.innerHTML = '';
+    if (dataJadwal.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada jadwal storing.</td></tr>`;
+        return;
+    }
+
+    dataJadwal.forEach((item, index) => {
+        let rowHTML = `
+            <tr>
+                <td class="text-center fw-bold">${index + 1}</td>
+                <td>${item.hari}</td>
+                <td>${item.tanggal}</td>
+                <td>${item.kegiatan}</td>
+                <td>${item.petugas}</td>
+                <td>
+                    <span class="badge ${item.badge || 'bg-success'}">${item.keterangan}</span>
+                    <span class="aksi-menu ms-3">
+                        <button type="button" class="btn btn-warning btn-sm fw-bold me-1" onclick="event.stopPropagation(); bukaModalEditJadwal(${index})">Edit</button>
+                        <button type="button" class="btn btn-danger btn-sm fw-bold" onclick="event.stopPropagation(); hapusJadwal(${index})">Hapus</button>
+                    </span>
+                </td>
+            </tr>
+        `;
+        tbody.insertAdjacentHTML('beforeend', rowHTML);
+    });
+}
+    function bukaModalTambahJadwal() {
+        if (!mintaPasswordJadwal('menambahkan')) return;
+        document.getElementById('judulModalJadwal').innerText = 'Tambah Jadwal Storing';
+        document.getElementById('editIndexJadwal').value = '-1';
+        document.getElementById('formJadwalStoring').reset();
+        new bootstrap.Modal(document.getElementById('modalFormJadwal')).show();
+    }
+    
+    function bukaModalEditJadwal(index) {
+        if (!mintaPasswordJadwal('mengedit')) return;
+
+        let dataJadwal = ambilDataJadwal();
+        let item = dataJadwal[index];
+        if (!item) return;
+
+        document.getElementById('judulModalJadwal').innerText = 'Edit Jadwal Storing';
+        document.getElementById('editIndexJadwal').value = index;
+        document.getElementById('inputHari').value = item.hari;
+        document.getElementById('inputTanggal').value = item.tanggal;
+        document.getElementById('inputKegiatan').value = item.kegiatan;
+        document.getElementById('inputPetugas').value = item.petugas;
+        document.getElementById('inputKeterangan').value = item.keterangan;
+        document.getElementById('inputWarnaBadge').value = item.badge || 'bg-success';
+
+        new bootstrap.Modal(document.getElementById('modalFormJadwal')).show();
+    }
+
+    document.getElementById('formJadwalStoring').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!isUserLogin()) return;
+
+        let idx = parseInt(document.getElementById('editIndexJadwal').value, 10);
+        let dataBaru = {
+            hari: document.getElementById('inputHari').value,
+            tanggal: document.getElementById('inputTanggal').value,
+            kegiatan: document.getElementById('inputKegiatan').value,
+            petugas: document.getElementById('inputPetugas').value,
+            keterangan: document.getElementById('inputKeterangan').value,
+            badge: document.getElementById('inputWarnaBadge').value
+        };
+
+        let dataJadwal = ambilDataJadwal();
+        if (idx >= 0 && idx < dataJadwal.length) {
+            dataJadwal[idx] = dataBaru;
+        } else {
+            dataJadwal.push(dataBaru);
+        }
+
+        localStorage.setItem('listJadwalStoring', JSON.stringify(dataJadwal));
+        bootstrap.Modal.getInstance(document.getElementById('modalFormJadwal')).hide();
+        renderTabelJadwal();
+    });
+
+    function hapusJadwal(index) {
+        if (!mintaPasswordJadwal('menghapus')) return;
+
+        let dataJadwal = ambilDataJadwal();
+        if (index < 0 || index >= dataJadwal.length) return;
+        if (!confirm('Yakin ingin menghapus jadwal "' + dataJadwal[index].kegiatan + '"?')) return;
+
+        dataJadwal.splice(index, 1);
+        localStorage.setItem('listJadwalStoring', JSON.stringify(dataJadwal));
+        renderTabelJadwal();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (localStorage.getItem('judulUtama') && document.getElementById('tampil-judul-utama')) {
+            document.getElementById('tampil-judul-utama').innerText = localStorage.getItem('judulUtama');
+        }
+        if (localStorage.getItem('deskripsiSekolah') && document.getElementById('tampil-deskripsi')) {
+            document.getElementById('tampil-deskripsi').innerText = localStorage.getItem('deskripsiSekolah');
+        }
+        if (localStorage.getItem('judulProduk') && document.getElementById('tampil-judul-produk')) {
+            document.getElementById('tampil-judul-produk').innerText = localStorage.getItem('judulProduk');
+        }
+        renderTabelJadwal();
+    });
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tbody = document.getElementById('tbodyJadwalStoring');
+
+    tbody.addEventListener('click', function (e) {
+        const row = e.target.closest('tr');
+        if (!row) return;
+
+        // Jangan tutup baris jika yang diklik adalah tombol di dalamnya
+        if (e.target.closest('button')) return;
+
+        const sudahAktif = row.classList.contains('aktif');
+
+        // Tutup baris lain yang sedang terbuka
+        tbody.querySelectorAll('tr').forEach(function (r) {
+            r.classList.remove('aktif');
+        });
+
+        // Toggle baris yang diklik
+        if (!sudahAktif) {
+            row.classList.add('aktif');
+        }
+    });
+
+    // Sembunyikan menu jika mengklik di luar area tabel
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('table')) {
+            tbody.querySelectorAll('tr').forEach(function (r) {
+                r.classList.remove('aktif');
+            });
+        }
+    });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk - SMK PGRI 2 Geneng</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top py-3">
+  <div class="container d-flex flex-column align-items-start">
+    
+    <!-- Logo & Nama Sekolah -->
+    <a class="navbar-brand d-flex align-items-center fw-bold mb-3" href="index.html">
+      <img src="1000087065-removebg-preview.png" alt="Logo SMK PGRI 2 Geneng" width="45" height="45" class="me-2 d-inline-block align-text-top">
+      <span class="fs-4">SMK PGRI 2 GENENG</span>
+    </a>
+    
+    <button class="navbar-toggler mb-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu Navigasi Navigasi Berkotak -->
+    <div class="collapse navbar-collapse w-100" id="navbarNav">
+      <div class="p-2 bg-dark bg-opacity-25 rounded-3 w-100">
+        <ul class="navbar-nav d-flex flex-row flex-wrap gap-2 align-items-center">
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="index.html">
+              Beranda
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="teknik-gerida.html">
+              Teknik Gerida
+            </a>
+          </li>
+
+          <!-- Kotak Menu Tambahan: Tambah Produk -->
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="Produk.html">
+               Produk
+            </a>
+          </li>
+          
+          <li class="nav-item">
+            <a class="nav-link active bg-white text-primary fw-bold px-3 py-2 rounded shadow-sm" href="jadwal-storing.html">
+              Jadwal Storing
+            </a>
+          </li>
+
+          <li class="nav-item ms-auto">
+            <a class="btn btn-warning text-dark fw-bold px-4 py-2 shadow-sm rounded" href="login.html">
+              Login Admin
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Header Halaman -->
+<div class="container my-4">
+    <div class="p-4 bg-white rounded-3 shadow-sm border-start border-primary border-5">
+        <h2 class="text-primary fw-bold mb-1"><i class="bi bi-tools me-2"></i>Produk Karya SMK PGRI 2 GENENG</h2>
+    </div>
+</div>
+
+<!-- Grid Katalog Produk -->
+<div class="container my-4">
+    <div class="row row-cols-1 row-cols-md-3 g-4" id="gridKatalogProduk">
+
+        <!-- Produk 1: Kompor Biomassa Ramah Lingkungan -->
+        <div class="col" data-id-bawaan="kompor">
+            <div class="card h-100 shadow-sm border-0 product-card">
+                <div class="position-relative">
+                    <img src="kompor.jpg" class="card-img-top" alt="Kompor Biomassa Ramah Lingkungan" style="height: 220px; object-fit: cover;">
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3">Grida Teknik</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-dark">Kompor Biomassa Ramah Lingkungan</h5>
+                    <p class="card-text text-muted small flex-grow-1">
+                        Kompor hemat energi karya Grida Teknik dengan pilihan diameter 20cm dan 28cm. Cocok untuk menghemat biaya operasional memasak.
+                    </p>
+                    <h4 class="text-success fw-bold my-2">Rp 250.000 - Rp 300.000</h4>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary fw-bold" onclick="openProductModal('Kompor Biomassa Ramah Lingkungan', 'Rp 250.000 - Rp 300.000', 'Kompor hemat energi karya Grida Teknik dengan pilihan diameter 20cm dan 28cm. Cocok untuk menghemat biaya operasional memasak.', ['Diameter 20cm & 28cm', 'Hemat bahan bakar biomassa', 'Karya Grida Teknik'], 'https://id.shp.ee/j78wHvFC', 'kompor.jpg')">
+                        <i class="bi bi-eye me-1"></i> Buka / Detail Barang
+                        </button>
+                        <a href="https://id.shp.ee/j78wHvFC" target="_blank" class="btn btn-warning fw-bold text-dark">
+                            <i class="bi bi-bag-check-fill me-1"></i> Beli di Shopee
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 2: Bakaran Sate / Sosis / Jagung Murah -->
+        <div class="col" data-id-bawaan="bakaran">
+            <div class="card h-100 shadow-sm border-0 product-card">
+                <div class="position-relative">
+                    <img src="bakaran.jpg" class="card-img-top" alt="Bakaran Sate / Sosis / Jagung Grida Teknik" style="height: 220px; object-fit: cover;">
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3">Grida Teknik</span>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold text-dark">Bakaran Sate / Sosis / Jagung Murah</h5>
+                    <p class="card-text text-muted small flex-grow-1">
+                        Panggangan arang serbaguna buatan Grida Teknik dengan bahan plat besi tebal, kokoh, dan tahan panas untuk usaha kuliner.
+                    </p>
+                    <h4 class="text-success fw-bold my-2">Rp 20.000</h4>
+                    <div class="d-grid gap-2 mt-2">
+                        <button class="btn btn-outline-primary fw-bold" onclick="openProductModal('Bakaran Sate / Sosis / Jagung Murah', 'Rp 20.000', 'Panggangan arang serbaguna buatan Grida Teknik dengan bahan plat besi tebal, kokoh, dan tahan panas untuk usaha kuliner.', ['Plat besi tebal', 'Cocok untuk sate, sosis, jagung', 'Karya Grida Teknik'], 'https://shopee.co.id/BAKARAN-SATE-SOSIS-JAGUNG-MURAH-i.299495486.25482598359', 'bakaran.jpg')">
+                        <i class="bi bi-eye me-1"></i> Buka / Detail Barang
+                        </button>
+                        <a href="https://shopee.co.id/BAKARAN-SATE-SOSIS-JAGUNG-MURAH-i.299495486.25482598359" target="_blank" class="btn btn-warning fw-bold text-dark">
+                            <i class="bi bi-bag-check-fill me-1"></i> Beli di Shopee
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Produk 3: Briket Arang Sekam Padi dan Batok Kelapa -->
+            <div class="col" data-id-bawaan="briket">
+                <div class="card h-100 shadow-sm border-0 product-card">
+                    <div class="position-relative">
+                        <img src="briket.jpg" class="card-img-top" alt="Briket Arang Sekam Padi dan Batok Kelapa Grida Teknik" style="height: 220px; object-fit: cover;">
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-3">Grida Teknik</span>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark">Briket Arang Sekam Padi & Batok Kelapa</h5>
+                        <p class="card-text text-muted small flex-grow-1">
+                            Briket arang berkualitas tinggi dari sekam padi dan batok kelapa buatan Grida Teknik. Panas stabil, awet, dan ramah lingkungan.
+                        </p>
+                        <h4 class="text-success fw-bold my-2">Rp 15.000</h4>
+                        <div class="d-grid gap-2 mt-2">
+                            <button class="btn btn-outline-primary fw-bold" onclick="openProductModal('Briket Arang Sekam Padi & Batok Kelapa', 'Rp 15.000', 'Briket arang berkualitas tinggi dari sekam padi dan batok kelapa buatan Grida Teknik. Panas stabil, awet, dan ramah lingkungan.', ['Bahan sekam padi & batok kelapa', 'Panas awet & stabil', 'Karya Grida Teknik'], 'https://shopee.co.id/BRIKET-ARANG-SEKAM-PADI-DAN-BATOK-KELAPA-i.299495486.54560058546', 'briket.jpg')">
+                            <i class="bi bi-eye me-1"></i> Buka / Detail Barang
+                            </button>
+                            <a href="https://shopee.co.id/BRIKET-ARANG-SEKAM-PADI-DAN-BATOK-KELAPA-i.299495486.54560058546" target="_blank" class="btn btn-warning fw-bold text-dark">
+                            <i class="bi bi-bag-check-fill me-1"></i> Beli di Shopee
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+</div><!-- Modal Pop-Up saat Buka/Detail Barang -->
+<div class="modal fade" id="modalDetailProduk" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 shadow-lg">
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title fw-bold" id="modalNamaProduk"><i class="bi bi-box-seam me-2"></i>Detail Produk</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close">
+        </button>
+      </div>
+      <div class="modal-body p-4">
+        <div class="col-md-5 text-center bg-light p-4 rounded d-flex flex-column align-items-center justify-content-center mb-3 mb-md-0">
+            <img id="modalGambarProduk" src="" alt="Foto Produk" class="img-fluid rounded shadow-sm mb-3" style="max-height: 220px; object-fit: cover; display: none;">
+            <i id="modalIkonProduk" class="bi bi-tools text-primary display-1 mb-2"></i>
+            <span class="badge bg-success fs-6" id="modalHargaProduk">Rp 0</span>
+        </div>
+            <div class="col-md-7">
+                <h4 class="fw-bold text-primary mb-2" id="modalJudul">Nama Barang</h4>
+                <p class="text-muted" id="modalDeskripsi">Deskripsi singkat produk...</p>
+                <h6 class="fw-bold text-dark mt-3"><i class="bi bi-check2-circle text-success me-1"></i>Spesifikasi Utama:</h6>
+                <ul class="text-muted small ps-3" id="modalSpesifikasi">
+                    <!-- Ditampilkan dinamis via JS -->
+                </ul>
+            </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-light d-flex justify-content-between">
+        <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Tutup</button>
+        <a id="modalLinkShopee" href="#" target="_blank" class="btn btn-warning text-dark fw-bold px-4 shadow-sm">
+            <i class="bi bi-bag-check-fill me-1"></i> Beli Langsung di Shopee
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Script JS Modal Produk Interaktif -->
+<script>
+function openProductModal(nama, harga, deskripsi, spesifikasi, linkShopee, gambar = '') {
+    document.getElementById('modalNamaProduk').innerText = "Detail - " + nama;
+    document.getElementById('modalJudul').innerText = nama;
+    document.getElementById('modalHargaProduk').innerText = harga;
+    document.getElementById('modalDeskripsi').innerText = deskripsi;
+
+    let imgEl = document.getElementById('modalGambarProduk');
+    let iconEl = document.getElementById('modalIkonProduk');
+    if (imgEl && iconEl) {
+        if (gambar) {
+            imgEl.src = gambar;
+            imgEl.style.display = 'block';
+            iconEl.style.display = 'none';
+        } else {
+            imgEl.src = '';
+            imgEl.style.display = 'none';
+            iconEl.style.display = 'block';
+        }
+    }
+
+    // Set Link Shopee
+    document.getElementById('modalLinkShopee').href = linkShopee;
+
+    // Render List Spesifikasi
+    let listSpec = document.getElementById('modalSpesifikasi');
+    listSpec.innerHTML = '';
+    spesifikasi.forEach(function(item) {
+        let li = document.createElement('li');
+        li.innerText = item;
+        listSpec.appendChild(li);
+    });
+
+    // Tampilkan Modal Bootstrap
+    let myModal = new bootstrap.Modal(document.getElementById('modalDetailProduk'));
+    myModal.show();
+}
+</script>
+
+<script>
+    const PASSWORD_HAPUS_PRODUK = 'admin123'; // Ganti sesuai password yang kamu mau
+
+    function escapeJS(str) {
+        return String(str || '')
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'")
+            .replace(/"/g, '&quot;')
+            .replace(/\n/g, ' ');
+    }
+
+    function isUserLogin() {
+        return localStorage.getItem('statusLogin') === 'aktif' || localStorage.getItem('isAdminLoggedIn') === 'true';
+    }
+
+    function mintaPasswordHapus() {
+        if (!isUserLogin()) {
+            alert('Hanya user/admin yang sudah login yang dapat menghapus produk.');
+            return false;
+        }
+
+        let inputPass = prompt('Masukkan password terlebih dahulu sebelum menghapus produk:');
+        if (inputPass === null) {
+            return false; // Dibatalkan user
+        }
+
+        if (inputPass !== PASSWORD_HAPUS_PRODUK) {
+            alert('Password salah! Produk tidak jadi dihapus.');
+            return false;
+        }
+
+        return true;
+    }
+
+    function hapusProdukBawaan(idBawaan) {
+        if (!mintaPasswordHapus()) return;
+
+        let terhapusBawaan = JSON.parse(localStorage.getItem('produkBawaanTerhapus')) || [];
+        if (!terhapusBawaan.includes(idBawaan)) {
+            terhapusBawaan.push(idBawaan);
+            localStorage.setItem('produkBawaanTerhapus', JSON.stringify(terhapusBawaan));
+        }
+        location.reload();
+    }
+
+    function hapusProdukLangsung(idxAsli) {
+        if (!mintaPasswordHapus()) return;
+
+        let daftarProduk = JSON.parse(localStorage.getItem('listProduk')) || [];
+        if (idxAsli < 0 || idxAsli >= daftarProduk.length) return;
+
+        let namaProduk = daftarProduk[idxAsli].nama || 'produk ini';
+        if (!confirm('Yakin ingin menghapus "' + namaProduk + '" dari katalog?')) return;
+
+        let terhapus = daftarProduk[idxAsli];
+        daftarProduk.splice(idxAsli, 1);
+
+        localStorage.setItem('cadanganProdukTerhapus', JSON.stringify([terhapus]));
+        localStorage.setItem('listProduk', JSON.stringify(daftarProduk));
+        location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        let containerGrid = document.getElementById('gridKatalogProduk');
+        let userBisaHapus = isUserLogin();
+        let terhapusBawaan = JSON.parse(localStorage.getItem('produkBawaanTerhapus')) || [];
+
+        // 1. Sembunyikan produk bawaan yang sudah dihapus, dan tambahkan tombol hapus jika user login
+        if (containerGrid) {
+            let kartuBawaan = containerGrid.querySelectorAll('[data-id-bawaan]');
+            kartuBawaan.forEach(col => {
+                let idBawaan = col.getAttribute('data-id-bawaan');
+                if (terhapusBawaan.includes(idBawaan)) {
+                    col.remove();
+                    return;
+                }
+
+                if (userBisaHapus) {
+                    let actionBox = col.querySelector('.d-grid');
+                    if (actionBox && !actionBox.querySelector('.btn-hapus-bawaan')) {
+                        actionBox.insertAdjacentHTML('beforeend', `
+                            <button type="button" class="btn btn-outline-danger btn-sm fw-bold btn-hapus-bawaan" onclick="hapusProdukBawaan('${idBawaan}')">
+                                <i class="bi bi-trash me-1"></i> Hapus Produk
+                            </button>
+                        `);
+                    }
+                }
+            });
+        }
+
+        // 2. Render produk dari localStorage (PALU KONDE, dll.) di bagian paling atas
+        let daftarProduk = JSON.parse(localStorage.getItem('listProduk')) || [];
+        if (daftarProduk.length > 0 && containerGrid) {
+            let itemsDenganIndex = daftarProduk.map((prod, idx) => ({ prod, idx }));
+            itemsDenganIndex.reverse().forEach(({ prod, idx }) => {
+                let namaAman = escapeJS(prod.nama);
+                let hargaAman = escapeJS(prod.harga);
+                let descAman = escapeJS(prod.desc);
+                let linkAman = escapeJS(prod.link || '#');
+                let linkHref = prod.link || '#';
+                let imgSrc = prod.img || 'kompor.jpg';
+                let imgAman = escapeJS(imgSrc);
+
+                let tombolHapusHTML = userBisaHapus
+                    ? `<button type="button" class="btn btn-outline-danger btn-sm fw-bold" onclick="hapusProdukLangsung(${idx})">
+                           <i class="bi bi-trash me-1"></i> Hapus Produk
+                       </button>`
+                    : '';
+
+                let itemHTML = `
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 product-card">
+                            <div class="position-relative">
+                                <img src="${imgSrc}" class="card-img-top" alt="${namaAman || 'Produk'}" style="height: 220px; object-fit: cover;">
+                                <span class="badge bg-danger position-absolute top-0 start-0 m-3">Baru</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold text-dark">${prod.nama || ''}</h5>
+                                <p class="card-text text-muted small flex-grow-1">${prod.desc || ''}</p>
+                                <h4 class="text-success fw-bold my-2">${prod.harga || ''}</h4>
+                                <div class="d-grid gap-2 mt-2">
+                                    <button class="btn btn-outline-primary fw-bold" onclick="openProductModal('${namaAman}', '${hargaAman}', '${descAman}', [], '${linkAman}', '${imgAman}')">
+                                        <i class="bi bi-eye me-1"></i> Buka / Detail Barang
+                                    </button>
+                                    <a href="${linkHref}" target="_blank" class="btn btn-warning fw-bold text-dark">
+                                        <i class="bi bi-bag-check-fill me-1"></i> Beli di Shopee
+                                    </a>
+                                    ${tombolHapusHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                containerGrid.insertAdjacentHTML('afterbegin', itemHTML);
+            });
+        }
+    });
+</script>
+<!-- Footer Full Lebar Menanjang ke Kanan-Kiri -->
+<footer class="bg-dark text-white text-center py-4 mt-5 w-100">
+    <div class="container-fluid">
+        <p class="mb-0">&copy; 2026 SMK PGRI 2 Geneng. All Rights Reserved. <span id="jam-digital"></span></p>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+/* Custom Variable Style */
+:root {
+    --primary-color: #0d6efd;
+    --dark-color: #1e293b;
+    --light-bg: #f8fafc;
+    --accent-color: #3b82f6;
+    --border-radius: 12px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: #333;
+}
+
+/* Custom Navbar */
+.navbar {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #ffd700 !important;
+}
+
+/* Custom Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #004085 100%);
+    color: white;
+    padding: 80px 20px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Style */
+.card {
+    border: none;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Custom Table */
+.table {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* Login Card Styling */
+.login-card {
+    border-top: 5px solid var(--primary-color);
+    border-radius: var(--border-radius);
+}
+
+/* Button Styling */
+.btn-primary {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Footer Styling */
+footer {
+    background-color: var(--dark-color) !important;
+}
+
+/* Hero Section dengan Background Gedung SMK PGRI 2 Geneng */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('sekolah-grida.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    padding: 110px 20px;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Styling Card Jurusan dengan Background Gambar & Overlay Gelap Transparan */
+.card-jurusan {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    position: relative;
+    overflow: hidden;
+    color: #ffffff !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-jurusan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Background masing-masing jurusan dengan gradasi hitam transparan agar teks terbaca */
+.bg-tkj {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('tkj.jpg');
+}
+
+.bg-mesin {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('mesin.jpg');
+}
+
+.bg-tkro {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('tkr.jpg');
+}
+
+.bg-tab {
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('tab.jpg');
+}
+
+/* Styling Modal Detail Produk agar Rapi */
+#modalDetailProduk .modal-dialog {
+    max-width: 780px;
+}
+
+#modalGambarProduk {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 10px;
+}
+
+#modalDeskripsi {
+    white-space: pre-line;
+    line-height: 1.55;
+    font-size: 0.92rem;
+}
+
